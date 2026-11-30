@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Boxes</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#3b6cf6;--shadow:0 2px 10px rgba(0,0,0,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--card:#1c1d21;--text:#f2f2f4;--muted:#9a9aa3;--shadow:0 2px 10px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#111214;--card:#1c1d21;--text:#f2f2f4;--muted:#9a9aa3;--shadow:0 2px 10px rgba(0,0,0,.5)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{text-align:center;margin:28px 16px 4px}
+p.hint{text-align:center;color:var(--muted);margin:0 16px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1000px;margin:0 auto;padding:0 16px 32px}
+.box{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .2s}
+.box:hover{transform:translateY(-3px)}
+.box.active{grid-column:1/-1;cursor:default;transform:none}
+.thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.box.active .thumb{display:none}
+.title{padding:12px 14px;font-weight:600}
+.player{display:none;position:relative;aspect-ratio:16/9;background:#000}
+.box.active .player{display:block}
+.player video{width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:16px;
+background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 4s ease infinite}
+.fallback small{opacity:.85}
+@keyframes shift{50%{background-position:100% 50%}}
+.close{float:right;border:0;background:none;color:var(--accent);font-size:15px;cursor:pointer;display:none}
+.box.active .close{display:inline}
+</style>
+</head>
+<body>
+<h1>Video Boxes</h1>
+<p class="hint">Click a box to widen it and play its video.</p>
+<div class="grid" id="grid"></div>
+
+<script>
+// Edit this list: title, a thumbnail image URL (optional) and a video URL.
+// Without an image, a colored placeholder is generated.
+const items = [
+  {title:"Mountain Sunrise", c1:"#f59e0b", c2:"#ef4444", video:"videos/mountain.mp4"},
+  {title:"Ocean Waves",      c1:"#06b6d4", c2:"#3b82f6", video:"videos/ocean.mp4"},
+  {title:"Forest Walk",      c1:"#22c55e", c2:"#166534", video:"videos/forest.mp4"},
+  {title:"City Lights",      c1:"#a855f7", c2:"#1e1b4b", video:"videos/city.mp4"},
+  {title:"Desert Dunes",     c1:"#fbbf24", c2:"#b45309", video:"videos/desert.mp4"},
+  {title:"Northern Aurora",  c1:"#34d399", c2:"#6366f1", video:"videos/aurora.mp4"}
+];
+
+function placeholder(c1,c2,label){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><circle cx="160" cy="100" r="30" fill="rgba(255,255,255,.85)"/><path d="M152 84l26 16-26 16z" fill="${c2}"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+const grid=document.getElementById("grid");
+
+items.forEach(it=>{
+  const box=document.createElement("div");
+  box.className="box";
+  box.style.setProperty("--c1",it.c1);
+  box.style.setProperty("--c2",it.c2);
+  box.innerHTML=`
+    <img class="thumb" src="${it.image||placeholder(it.c1,it.c2)}" alt="${it.title}">
+    <div class="player">
+      <video controls playsinline preload="none"></video>
+      <div class="fallback"><strong>${it.title}</strong><small>Video not found. Set a valid <code>video</code> path in the items list.</small></div>
+    </div>
+    <div class="title">${it.title}<button class="close">Close ✕</button></div>`;
+
+  const video=box.querySelector("video");
+  const fallback=box.querySelector(".fallback");
+  video.addEventListener("error",()=>{fallback.style.display="flex";});
+
+  box.addEventListener("click",e=>{
+    if(e.target.closest(".close")){ close(box); return; }
+    if(box.classList.contains("active")) return;
+    document.querySelectorAll(".box.active").forEach(close);
+    box.classList.add("active");
+    fallback.style.display="none";
+    video.src=it.video;
+    video.play().catch(()=>{});
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  grid.appendChild(box);
+});
+
+function close(box){
+  const v=box.querySelector("video");
+  v.pause(); v.removeAttribute("src"); v.load();
+  box.classList.remove("active");
+}
+</script>
+</body>
+</html>
