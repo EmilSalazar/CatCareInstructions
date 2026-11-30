@@ -29,12 +29,29 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 @keyframes shift{50%{background-position:100% 50%}}
 .close{float:right;border:0;background:none;color:var(--accent);font-size:15px;cursor:pointer;display:none}
 .box.active .close{display:inline}
+.info{max-width:1000px;margin:0 auto 40px;padding:0 16px}
+.info-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px}
+.info-card h2{margin:0 0 12px}
+.info-card ul{margin:0;padding-left:22px;line-height:1.7}
+.info-card li::marker{color:var(--accent)}
 </style>
 </head>
 <body>
 <h1>Instructions for Cat Sitting</h1>
 <p class="hint">Click a box to widen it and play its video.</p>
 <div class="grid" id="grid"></div>
+<section class="info">
+  <div class="info-card">
+    <h2>Tips for Watching</h2>
+    <ul>
+      <li>Click any box to widen it and start the video.</li>
+      <li>Click another box to switch videos automatically.</li>
+      <li>Use the Close button to collapse the video and return to the grid.</li>
+      <li>Videos work best in fullscreen on larger screens.</li>
+      <li>New videos are added regularly, so check back often.</li>
+    </ul>
+  </div>
+</section>
 
 <script>
 // Edit this list: title, a thumbnail image URL (optional) and a video URL.
