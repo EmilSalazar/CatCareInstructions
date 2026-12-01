@@ -102,6 +102,53 @@ items.forEach(it=>{
   grid.appendChild(box);
 });
 
+// ---- English / Spanish toggle ----
+// Spanish titles, keyed by the English title above (falls back to English if missing).
+const esTitles={
+  "Mountain Sunrise":"Amanecer en la montaña",
+  "Ocean Waves":"Olas del océano",
+  "Forest Walk":"Paseo por el bosque",
+  "City Lights":"Luces de la ciudad",
+  "Desert Dunes":"Dunas del desierto",
+  "Northern Aurora":"Aurora boreal"
+};
+const ui={
+  en:{btn:"Español",btnLabel:"Cambiar a español",pageTitle:"Video Boxes",title:"Video Boxes",hint:"Click a box to widen it and play its video.",
+    close:"Close ✕",missing:"Video not found. Set a valid video path in the items list.",tipsTitle:"Tips for Watching",
+    t1:"Click any box to widen it and start the video.",t2:"Click another box to switch videos automatically.",
+    t3:"Use the Close button to collapse the video and return to the grid.",t4:"Videos work best in fullscreen on larger screens.",
+    t5:"New videos are added regularly, so check back often."},
+  es:{btn:"English",btnLabel:"Switch to English",pageTitle:"Cajas de video",title:"Cajas de video",hint:"Haz clic en una caja para ampliarla y reproducir su video.",
+    close:"Cerrar ✕",missing:"Video no encontrado. Define una ruta de video válida en la lista items.",tipsTitle:"Consejos para ver",
+    t1:"Haz clic en cualquier caja para ampliarla e iniciar el video.",t2:"Haz clic en otra caja para cambiar de video automáticamente.",
+    t3:"Usa el botón Cerrar para contraer el video y volver a la cuadrícula.",t4:"Los videos se ven mejor en pantalla completa en pantallas grandes.",
+    t5:"Se agregan videos nuevos con regularidad, así que vuelve a visitarnos."}
+};
+let lang="en";
+try{ const s=localStorage.getItem("lang"); if(s==="es"||s==="en") lang=s; }catch(e){}
+
+function setLang(l){
+  lang=l;
+  const t=ui[l];
+  document.documentElement.lang=l;
+  document.title=t.pageTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t[el.dataset.i18n]; });
+  document.querySelectorAll(".box").forEach(b=>{
+    const name=l==="es"?(esTitles[b._it.title]||b._it.title):b._it.title;
+    b.querySelector(".t").textContent=name;
+    b.querySelector(".ft").textContent=name;
+    b.querySelector(".thumb").alt=name;
+    b.querySelector(".close").textContent=t.close;
+    b.querySelector(".fm").textContent=t.missing;
+  });
+  const btn=document.getElementById("langBtn");
+  btn.textContent=t.btn;
+  btn.setAttribute("aria-label",t.btnLabel);
+  try{ localStorage.setItem("lang",l); }catch(e){}
+}
+document.getElementById("langBtn").addEventListener("click",()=>setLang(lang==="en"?"es":"en"));
+setLang(lang);
+
 function close(box){
   const v=box.querySelector("video");
   v.pause(); v.removeAttribute("src"); v.load();
