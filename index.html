@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Instructions for Cat Sitting</title>
+<title>Video Boxes</title>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#3b6cf6;--shadow:0 2px 10px rgba(0,0,0,.12);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -29,6 +29,8 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 @keyframes shift{50%{background-position:100% 50%}}
 .close{float:right;border:0;background:none;color:var(--accent);font-size:15px;cursor:pointer;display:none}
 .box.active .close{display:inline}
+.lang-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 14px system-ui,sans-serif;padding:8px 16px;cursor:pointer;box-shadow:var(--shadow)}
+.lang-btn:hover{filter:brightness(1.1)}
 .info{max-width:1000px;margin:0 auto 40px;padding:0 16px}
 .info-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px}
 .info-card h2{margin:0 0 12px}
@@ -37,18 +39,20 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 </style>
 </head>
 <body>
-<h1>Instructions for Cat Sitting</h1>
-<p class="hint">Click a box to widen it and play its video.</p>
+<button class="lang-btn" id="langBtn" type="button"></button>
+<h1 data-i18n="title">Video Boxes</h1>
+<p class="hint" data-i18n="hint">Click a box to widen it and play its video.</p>
 <div class="grid" id="grid"></div>
+
 <section class="info">
   <div class="info-card">
-    <h2>HOUSE RULES</h2>
+    <h2 data-i18n="tipsTitle">Tips for Watching</h2>
     <ul>
-      <li>DO NOT FEED THE CATS ANYTHING OTHER THEN WHAT THEIR SUPPOSE TO EAT</li>
-      <li>DO NOT SMOKE IN THE APARTMENT OR IN THE BALCONY</li>
-      <li>DO NOT OPEN ANY DOORS OTHER THEN THE FRONT DOOR AND THE BATHROOM</li>
-      <li>DO NOT LEAVE THE TOILET SEAT UP! THEY MAY DRINK THE TOILET WATER</li>
-      <li>DO NOT GO INTO PORCH/BALCONY</li>
+      <li data-i18n="t1">Click any box to widen it and start the video.</li>
+      <li data-i18n="t2">Click another box to switch videos automatically.</li>
+      <li data-i18n="t3">Use the Close button to collapse the video and return to the grid.</li>
+      <li data-i18n="t4">Videos work best in fullscreen on larger screens.</li>
+      <li data-i18n="t5">New videos are added regularly, so check back often.</li>
     </ul>
   </div>
 </section>
@@ -57,12 +61,12 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 // Edit this list: title, a thumbnail image URL (optional) and a video URL.
 // Without an image, a colored placeholder is generated.
 const items = [
-  {title:"Feeding Wet Food", c1:"#f59e0b", c2:"#ef4444", video:"videos/mountain.mp4"},
-  {title:"Refilling Dry Food & Water",      c1:"#06b6d4", c2:"#3b82f6", video:"videos/ocean.mp4"},
-  {title:"Replacing Pee Pad",      c1:"#22c55e", c2:"#166534", video:"videos/forest.mp4"},
-  {title:"Scooping Litter",      c1:"#a855f7", c2:"#1e1b4b", video:"videos/city.mp4"},
-  {title:"Cleaning Pee on Floor (Optional)",     c1:"#fbbf24", c2:"#b45309", video:"videos/desert.mp4"},
-  {title:"Leave Everything Unplug",  c1:"#34d399", c2:"#6366f1", video:"videos/aurora.mp4"}
+  {title:"Mountain Sunrise", c1:"#f59e0b", c2:"#ef4444", video:"videos/mountain.mp4"},
+  {title:"Ocean Waves",      c1:"#06b6d4", c2:"#3b82f6", video:"videos/ocean.mp4"},
+  {title:"Forest Walk",      c1:"#22c55e", c2:"#166534", video:"videos/forest.mp4"},
+  {title:"City Lights",      c1:"#a855f7", c2:"#1e1b4b", video:"videos/city.mp4"},
+  {title:"Desert Dunes",     c1:"#fbbf24", c2:"#b45309", video:"videos/desert.mp4"},
+  {title:"Northern Aurora",  c1:"#34d399", c2:"#6366f1", video:"videos/aurora.mp4"}
 ];
 
 function placeholder(c1,c2,label){
@@ -81,9 +85,9 @@ items.forEach(it=>{
     <img class="thumb" src="${it.image||placeholder(it.c1,it.c2)}" alt="${it.title}">
     <div class="player">
       <video controls playsinline preload="none"></video>
-      <div class="fallback"><strong>${it.title}</strong><small>Video not found. Set a valid <code>video</code> path in the items list.</small></div>
+      <div class="fallback"><strong class="ft">${it.title}</strong><small class="fm"></small></div>
     </div>
-    <div class="title">${it.title}<button class="close">Close ✕</button></div>`;
+    <div class="title"><span class="t">${it.title}</span><button class="close"></button></div>`;
 
   const video=box.querySelector("video");
   const fallback=box.querySelector(".fallback");
@@ -99,6 +103,7 @@ items.forEach(it=>{
     video.play().catch(()=>{});
     box.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
+  box._it=it;
   grid.appendChild(box);
 });
 
