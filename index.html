@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Video Boxes</title>
+<title>Instructions on Cat Sitting</title>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#3b6cf6;--shadow:0 2px 10px rgba(0,0,0,.12);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -43,18 +43,18 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 
 <section class="info">
   <div class="info-card">
-    <h2 data-i18n="tipsTitle">Tips for Watching</h2>
+    <h2 data-i18n="tipsTitle">HOUSE RULES</h2>
     <ul>
-      <li data-i18n="t1">Click any box to widen it and start the video.</li>
-      <li data-i18n="t2">Click another box to switch videos automatically.</li>
-      <li data-i18n="t3">Use the Close button to collapse the video and return to the grid.</li>
-      <li data-i18n="t4">Videos work best in fullscreen on larger screens.</li>
-      <li data-i18n="t5">New videos are added regularly, so check back often.</li>
+      <li data-i18n="t1">DO NOT FEED THE CATS ANYTHING OTHER THEN WHAT THEIR SUPPOSE TO EAT.</li>
+      <li data-i18n="t2">DO NOT SMOKE IN THE APARTMENT OR IN THE BALCONY.</li>
+      <li data-i18n="t3">DO NOT OPEN ANY DOORS OTHER THEN THE FRONT DOOR AND THE BATHROOM.</li>
+      <li data-i18n="t4">DO NOT LEAVE THE TOILET SEAT UP! THEY MAY DRINK THE TOILET WATER.</li>
+      <li data-i18n="t5">DO NOT GO INTO PORCH/BALCONY.</li>
     </ul>
   </div>
 </section>
 
-<h1 data-i18n="title">Video Boxes</h1>
+<h1 data-i18n="title">Instructions on Cat Sitting</h1>
 <p class="hint" data-i18n="hint">Click a box to widen it and play its video.</p>
 <div class="grid" id="grid"></div>
 
@@ -62,12 +62,12 @@ background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size
 // Edit this list: title, a thumbnail image URL (optional) and a video URL.
 // Without an image, a colored placeholder is generated.
 const items = [
-  {title:"Mountain Sunrise", c1:"#f59e0b", c2:"#ef4444", video:"videos/mountain.mp4"},
-  {title:"Ocean Waves",      c1:"#06b6d4", c2:"#3b82f6", video:"videos/ocean.mp4"},
-  {title:"Forest Walk",      c1:"#22c55e", c2:"#166534", video:"videos/forest.mp4"},
-  {title:"City Lights",      c1:"#a855f7", c2:"#1e1b4b", video:"videos/city.mp4"},
-  {title:"Desert Dunes",     c1:"#fbbf24", c2:"#b45309", video:"videos/desert.mp4"},
-  {title:"Northern Aurora",  c1:"#34d399", c2:"#6366f1", video:"videos/aurora.mp4"}
+  {title:"Feeding Wet Food", c1:"#f59e0b", c2:"#ef4444", video:"videos/feed.mp4"},
+  {title:"Refilling Dry Food and Water",      c1:"#06b6d4", c2:"#3b82f6", video:"videos/refill.mp4"},
+  {title:"Replacing Pee Pad",      c1:"#22c55e", c2:"#166534", video:"videos/peepad.mp4"},
+  {title:"Scooping Litter",      c1:"#a855f7", c2:"#1e1b4b", video:"videos/litter.mp4"},
+  {title:"Cleaning Pee on Floor (If Needed)",     c1:"#fbbf24", c2:"#b45309", video:"videos/floor.mp4"},
+  {title:"Leaving the Apartment",  c1:"#34d399", c2:"#6366f1", video:"videos/leave.mp4"}
 ];
 
 function placeholder(c1,c2,label){
@@ -111,24 +111,24 @@ items.forEach(it=>{
 // ---- English / Spanish toggle ----
 // Spanish titles, keyed by the English title above (falls back to English if missing).
 const esTitles={
-  "Mountain Sunrise":"Amanecer en la montaña",
-  "Ocean Waves":"Olas del océano",
-  "Forest Walk":"Paseo por el bosque",
-  "City Lights":"Luces de la ciudad",
-  "Desert Dunes":"Dunas del desierto",
-  "Northern Aurora":"Aurora boreal"
+  "Feeding Wet Food":"Dar comida húmeda",
+  "Refilling Dry Food and Water":"Rellenar comida seca y el agua",
+  "Replacing Pee Pad":"Cambiar la almohadilla de pipí",
+  "Scooping Litter":"Limpiar la arena",
+  "Cleaning Pee on Floor (If Needed)":"Limpiar pipí del suelo (si es necesario)",
+  "Leaving the Apartment":"Saliendo del apartamento"
 };
 const ui={
-  en:{btn:"Español",btnLabel:"Cambiar a español",pageTitle:"Video Boxes",title:"Video Boxes",hint:"Click a box to widen it and play its video.",
-    close:"Close ✕",missing:"Video not found. Set a valid video path in the items list.",tipsTitle:"Tips for Watching",
-    t1:"Click any box to widen it and start the video.",t2:"Click another box to switch videos automatically.",
-    t3:"Use the Close button to collapse the video and return to the grid.",t4:"Videos work best in fullscreen on larger screens.",
-    t5:"New videos are added regularly, so check back often."},
-  es:{btn:"English",btnLabel:"Switch to English",pageTitle:"Cajas de video",title:"Cajas de video",hint:"Haz clic en una caja para ampliarla y reproducir su video.",
-    close:"Cerrar ✕",missing:"Video no encontrado. Define una ruta de video válida en la lista items.",tipsTitle:"Consejos para ver",
-    t1:"Haz clic en cualquier caja para ampliarla e iniciar el video.",t2:"Haz clic en otra caja para cambiar de video automáticamente.",
-    t3:"Usa el botón Cerrar para contraer el video y volver a la cuadrícula.",t4:"Los videos se ven mejor en pantalla completa en pantallas grandes.",
-    t5:"Se agregan videos nuevos con regularidad, así que vuelve a visitarnos."}
+  en:{btn:"Español",btnLabel:"Cambiar a español",pageTitle:"Instructions on Cat Sitting",title:"Instructions on Cat Sitting",hint:"Click a box to widen it and play its video.",
+    close:"Close ✕",missing:"Video not found. Set a valid video path in the items list.",tipsTitle:"HOUSE RULES",
+    t1:"DO NOT FEED THE CATS ANYTHING OTHER THEN WHAT THEIR SUPPOSE TO EAT.",t2:"DO NOT SMOKE IN THE APARTMENT OR IN THE BALCONY.",
+    t3:"DO NOT OPEN ANY DOORS OTHER THEN THE FRONT DOOR AND THE BATHROOM.",t4:"DO NOT LEAVE THE TOILET SEAT UP! THEY MAY DRINK THE TOILET WATER.",
+    t5:"DO NOT GO INTO PORCH/BALCONY."},
+  es:{btn:"English",btnLabel:"Switch to English",pageTitle:"Instrucciones para Cuidar los Gatos",title:"Instrucciones para Cuidar los Gatos",hint:"Haz clic en una caja para ampliarla y reproducir su video.",
+    close:"Cerrar ✕",missing:"Video no encontrado. Define una ruta de video válida en la lista items.",tipsTitle:"REGLAS DE LA CASA",
+    t1:"NO DAR A LOS GATOS NADA QUE NO SEA SU COMIDA.",t2:"NO FUMEN EN EL APARTAMENTO NI EN EL BALCÓN.",
+    t3:"NO ABREN NINGUNA PUERTA, EXCEPTO LA PUERTA PRINCIPAL Y LA DEL BAÑO.",t4:"NO DEJES LA TAPA DEL INODORO LEVANTADA! PODRÍAN BEBER EL AGUA DEL INODORO.",
+    t5:"NO SALGAN A LA TERRAZA/BALCÓN."}
 };
 let lang="en";
 try{ const s=localStorage.getItem("lang"); if(s==="es"||s==="en") lang=s; }catch(e){}
